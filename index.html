@@ -1,0 +1,951 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ГКЗ «Башкортостан» — главная концертная площадка Уфы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --sand: #E8E0C4;
+  --sand-light: #F4F0E2;
+  --sand-dark: #D4C9A5;
+  --gold: #B28B5E;
+  --gold-bright: #D4A055;
+  --ink: #1E1810;
+  --ink-soft: #3A2E20;
+  --ink-muted: #6B5A47;
+  --card-bg: #FAF6EC;
+  --r-sm: 16px;
+  --r-md: 24px;
+  --r-lg: 40px;
+  --shadow-sm: 0 4px 16px rgba(30,24,16,.08);
+  --shadow-md: 0 12px 40px rgba(30,24,16,.12);
+  --nav-h: 104px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Jost', system-ui, sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--sand);
+  font-family:var(--font-ui);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:16px;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit}
+ul{list-style:none}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--sand)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:99px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.2}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:300;letter-spacing:-.01em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.section{padding:80px 0}
+.section--sm{padding:48px 0}
+.section-header{margin-bottom:48px}
+.section-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+.section-label::before{content:'';width:32px;height:1px;background:var(--gold)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--sand-dark),transparent);margin:0}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-ui);font-size:.875rem;font-weight:500;
+  border:none;border-radius:99px;cursor:pointer;
+  transition:transform .2s, box-shadow .2s, background .2s;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  background:var(--gold);color:#fff;
+  padding:13px 28px;
+  box-shadow:0 4px 20px rgba(178,139,94,.35);
+}
+.btn-primary:hover{background:var(--gold-bright);box-shadow:0 8px 28px rgba(178,139,94,.45)}
+.btn-outline{
+  background:transparent;color:var(--ink);
+  padding:11px 24px;border:1.5px solid var(--gold);
+}
+.btn-outline:hover{background:var(--gold);color:#fff}
+.btn-ghost{
+  background:rgba(30,24,16,.04);color:var(--ink);
+  padding:10px 20px;
+}
+.btn-ghost:hover{background:rgba(30,24,16,.08)}
+.btn-white{
+  background:rgba(255,255,255,.15);color:#fff;
+  padding:13px 28px;border:1.5px solid rgba(255,255,255,.4);
+  backdrop-filter:blur(4px);
+}
+.btn-white:hover{background:rgba(255,255,255,.25)}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HEADER (премиум)
+═══════════════════════════════════════════════════════════════════ */
+header{
+  position:sticky;top:0;z-index:200;
+  background:#FAF6EC;
+  border:none;
+  transition:box-shadow .3s;
+  overflow:hidden;
+}
+header.scrolled{box-shadow:0 6px 40px rgba(30,24,16,.18)}
+.hdr-bg-pattern{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hdr-arc-left{position:absolute;left:-60px;top:-40px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(178,139,94,.1)}
+.hdr-arc-left2{position:absolute;left:-20px;top:-20px;width:140px;height:140px;border-radius:50%;border:12px solid rgba(178,139,94,.07)}
+.hdr-arc-right{position:absolute;right:-80px;top:-50px;width:280px;height:280px;border-radius:50%;border:36px solid rgba(178,139,94,.08)}
+.hdr-arc-right2{position:absolute;right:-30px;top:-10px;width:160px;height:160px;border-radius:50%;border:14px solid rgba(178,139,94,.06)}
+.hdr-line-top{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 0%,#B28B5E 20%,#D4A055 50%,#B28B5E 80%,transparent 100%)}
+.hdr-line-bot{position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(178,139,94,.4) 30%,rgba(212,160,85,.6) 50%,rgba(178,139,94,.4) 70%,transparent)}
+.hdr-note-svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.035;pointer-events:none;width:320px;height:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);position:relative;z-index:2}
+.nav-logo{height:88px;display:flex;align-items:center;gap:14px;flex-shrink:0;text-decoration:none}
+.logo-emblem{height:88px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:visible}
+.logo-emblem img{height:88px;width:auto;object-fit:contain;max-width:240px}
+.logo-emblem-fallback{font-family:var(--font-display);font-size:22px;font-weight:700;color:#B28B5E;display:none}
+.logo-text-wrap{line-height:1.2;border-left:2px solid rgba(178,139,94,.35);padding-left:14px}
+.logo-text-main{font-family:var(--font-display);font-size:16px;font-weight:700;color:#1E1810;letter-spacing:.02em;display:block}
+.logo-text-sub{font-size:10px;font-weight:400;color:#6B5A47;letter-spacing:.15em;text-transform:uppercase;font-family:var(--font-ui);display:block;margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px)}
+.nav-links a{font-size:.78rem;font-weight:600;color:#3A2E20;letter-spacing:.07em;text-transform:uppercase;transition:color .2s;position:relative;padding:6px 0;text-decoration:none;font-family:var(--font-ui)}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:linear-gradient(90deg,#B28B5E,#D4A055);border-radius:99px;transition:width .25s}
+.nav-links a:hover,.nav-links a.active{color:#B28B5E}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta-btn{background:linear-gradient(135deg,#B28B5E,#C9A070);color:#fff;font-size:.75rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:11px 22px;border-radius:6px;border:none;box-shadow:0 2px 12px rgba(178,139,94,.4),inset 0 1px 0 rgba(255,255,255,.2);cursor:pointer;font-family:var(--font-ui);white-space:nowrap;transition:transform .15s,box-shadow .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.nav-cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(178,139,94,.5)}
+.header-wave-wrap{position:relative;overflow:hidden;height:20px;margin-top:-1px;background:#FAF6EC}
+.header-gold-line{height:2px;background:linear-gradient(90deg,transparent 0%,#B28B5E 20%,#D4A055 50%,#B28B5E 80%,transparent 100%)}
+.info-bar{background:linear-gradient(135deg,#F5EDD8 0%,#FAF6EC 50%,#F5EDD8 100%);border-bottom:1px solid rgba(178,139,94,.2);height:40px;display:flex;align-items:center;justify-content:center;gap:24px;position:relative;overflow:hidden}
+.info-bar::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(178,139,94,.5) 30%,rgba(212,160,85,.7) 50%,rgba(178,139,94,.5) 70%,transparent)}
+.info-bar-item{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6B5A47;white-space:nowrap;font-family:var(--font-ui)}
+.info-bar-sep{color:rgba(178,139,94,.6);font-size:.5rem}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px;cursor:pointer}
+.burger span{width:24px;height:1.5px;background:#1E1810;transition:.3s;display:block}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;transform:translateY(-12px);transition:opacity .3s,transform .3s;pointer-events:none;background:rgba(245,237,216,.97);backdrop-filter:blur(16px)}
+.mobile-menu.open{opacity:1;transform:none;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:2rem;font-weight:300;color:#1E1810;transition:color .2s;text-decoration:none}
+.mobile-menu a:hover{color:#B28B5E}
+@media(max-width:900px){.nav-links,.nav-cta-btn{display:none!important}.burger{display:flex}}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HERO SLIDER (текст слева, афиша справа, градиентный переход)
+   Плавность перехода увеличена
+═══════════════════════════════════════════════════════════════════ */
+.hero-new {
+  position: relative;
+  background: linear-gradient(135deg, #FAF6EC 0%, #F0E8D0 100%);
+  overflow: hidden;
+  padding: 60px 0;
+}
+.hero-slider {
+  position: relative;
+  overflow: hidden;
+}
+.hero-slide {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 550px;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+  background: linear-gradient(105deg, #1A130C 0%, #3A2E20 40%, #D4C9A5 90%);
+  border-radius: 32px;
+  padding: 40px;
+  box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+}
+.hero-slide.hidden {
+  display: none;
+}
+.hero-text {
+  flex: 1;
+  padding-right: 30px;
+  position: relative;
+  z-index: 2;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 99px;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  color: #fff;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 24px;
+  font-size: .9rem;
+  color: rgba(255,255,255,0.8);
+}
+.hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-meta i {
+  color: var(--gold-bright);
+}
+.hero-desc {
+  margin-bottom: 32px;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+}
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-image img {
+  max-width: 100%;
+  max-height: 550px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  background: transparent;
+  transition: transform 0.3s;
+}
+.hero-image img:hover {
+  transform: scale(1.02);
+}
+/* Плавный градиентный переход между колонками */
+.hero-slide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(26,19,12,0.85) 0%, rgba(58,46,32,0.4) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 32px;
+}
+.hero-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+.hero-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--sand-dark);
+  color: var(--gold);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.hero-arrow:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+.hero-dots {
+  display: flex;
+  gap: 12px;
+}
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--sand-dark);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.hero-dot.active {
+  width: 24px;
+  background: var(--gold);
+}
+@media (max-width: 900px) {
+  .hero-slide {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+    padding: 30px;
+  }
+  .hero-text {
+    padding-right: 0;
+  }
+  .hero-meta {
+    justify-content: center;
+  }
+  .hero-buttons {
+    justify-content: center;
+  }
+  .hero-slide::before {
+    background: linear-gradient(135deg, rgba(26,19,12,0.85), rgba(58,46,32,0.6));
+  }
+  .hero-image img {
+    max-height: 300px;
+  }
+}
+@media (max-width: 600px) {
+  .hero-new {
+    padding: 40px 0;
+  }
+  .hero-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Горизонтальная карусель мероприятий (карточки) */
+.events-scroll-wrap{overflow:hidden;margin:0 calc(-1*clamp(16px,4vw,48px))}
+.events-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px clamp(16px,4vw,48px) 24px;scrollbar-width:thin;scrollbar-color:var(--gold) var(--sand-dark)}
+.events-track::-webkit-scrollbar{height:4px}
+.events-track::-webkit-scrollbar-track{background:var(--sand-dark)}
+.events-track::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+.event-card{flex:0 0 280px;scroll-snap-align:start;background:var(--card-bg);border-radius:var(--r-md);overflow:hidden;border:1px solid var(--sand-dark);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.event-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.event-card-img{height:180px;background-size:cover;background-position:center;background-color:#D4C9A5;position:relative;flex-shrink:0}
+.event-card-badge{position:absolute;top:12px;left:12px;background:rgba(30,24,16,.7);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;backdrop-filter:blur(4px)}
+.event-card-pushkin{position:absolute;top:12px;right:12px;background:var(--gold);color:#fff;font-size:.65rem;font-weight:600;padding:3px 8px;border-radius:99px}
+.event-card-body{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column}
+.event-card-cat{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.event-card-title{font-family:var(--font-display);font-size:1.2rem;font-weight:400;line-height:1.25;margin-bottom:10px}
+.event-card-date{font-size:.82rem;color:var(--ink-muted);margin-bottom:auto;padding-bottom:14px}
+.event-card-date i{margin-right:5px;color:var(--gold);font-size:.75rem}
+.event-card-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--gold);transition:gap .2s}
+.event-card-link:hover{gap:10px}
+.scroll-nav{display:flex;gap:10px}
+.scroll-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:.2s}
+.scroll-btn:hover{background:var(--gold);color:#fff}
+
+/* Пушкинский баннер */
+.pushkin-banner{background:linear-gradient(135deg,#1A1207 0%,#3D2B14 50%,#5A3E1E 100%);border-radius:var(--r-lg);padding:clamp(32px,5vw,56px);display:flex;align-items:center;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
+.pushkin-banner::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(178,139,94,.18) 0%,transparent 70%)}
+.pushkin-icon{font-size:3.5rem;color:var(--gold-bright);flex-shrink:0}
+.pushkin-text{flex:1;min-width:200px}
+.pushkin-text h3{font-family:var(--font-display);font-size:1.6rem;color:#fff;margin-bottom:8px}
+.pushkin-text p{font-size:.9rem;color:rgba(255,255,255,.65);line-height:1.6}
+.pushkin-badge{background:var(--gold);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:99px;margin-left:12px;vertical-align:middle}
+
+/* О зале */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.about-img-wrap{position:relative;border-radius:var(--r-lg);overflow:hidden}
+.about-img{width:100%;aspect-ratio:4/3;background:url('https://avatars.mds.yandex.net/i?id=75f99c73847c7623b8d9976a0fcd2c53_l-7760211-images-thumbs&ref=rim&n=13&w=1600&h=1200') center/cover no-repeat}
+.about-year{position:absolute;bottom:24px;left:24px;background:var(--gold);color:#fff;font-family:var(--font-display);font-size:1.4rem;font-weight:600;padding:10px 20px;border-radius:var(--r-sm)}
+.about-content{display:flex;flex-direction:column;gap:24px}
+.about-lead{font-family:var(--font-display);font-size:1.25rem;font-weight:300;font-style:italic;color:var(--ink-soft);line-height:1.6}
+.about-body{font-size:.95rem;color:var(--ink-muted);line-height:1.75}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.stat-box{background:var(--card-bg);border:1px solid var(--sand-dark);border-radius:var(--r-md);padding:20px;text-align:center}
+.stat-num{font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--gold);display:block}
+.stat-lbl{font-size:.75rem;color:var(--ink-muted);margin-top:4px;line-height:1.3}
+
+/* Коллективы */
+.collectives-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.collective-card{background:var(--card-bg);border:1px solid var(--sand-dark);border-radius:var(--r-md);padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;transition:.25s}
+.collective-card:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.collective-card:hover .collective-icon{color:#fff}
+.collective-card:hover .collective-name{color:#fff}
+.collective-icon{font-size:2rem;color:var(--gold);transition:.25s}
+.collective-name{font-family:var(--font-display);font-size:1rem;color:var(--ink);line-height:1.3;transition:.25s}
+
+/* Медиацентр */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.media-card{background:var(--card-bg);border:1px solid var(--sand-dark);border-radius:var(--r-md);padding:32px 20px;text-align:center;transition:.25s;position:relative;overflow:hidden}
+.media-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:.3s;transform-origin:left}
+.media-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.media-card:hover::before{transform:scaleX(1)}
+.media-card i{font-size:2.2rem;color:var(--gold);margin-bottom:14px;display:block}
+.media-card h3{font-family:var(--font-display);font-size:1.1rem;margin-bottom:6px}
+.media-card p{font-size:.82rem;color:var(--ink-muted)}
+
+/* Новости */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.news-card{background:var(--card-bg);border:1px solid var(--sand-dark);border-radius:var(--r-md);overflow:hidden;transition:.25s}
+.news-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.news-img{height:200px;background-size:cover;background-position:center;background-color:#D4C9A5;position:relative}
+.news-cat{position:absolute;bottom:14px;left:14px;background:var(--gold);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.news-body{padding:20px}
+.news-title{font-family:var(--font-display);font-size:1.15rem;margin-bottom:8px;line-height:1.3}
+.news-desc{font-size:.85rem;color:var(--ink-muted);margin-bottom:14px;line-height:1.55}
+.news-link{font-size:.8rem;font-weight:600;color:var(--gold);display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.news-link:hover{gap:10px}
+
+/* Карта */
+.map-wrap{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.map-wrap iframe{width:100%;height:380px;border:0;display:block}
+
+/* Форма обратной связи */
+.form-section{padding:0 0 80px}
+.form-section h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:300;margin-bottom:8px}
+.form-section>div>p{font-size:.9rem;color:var(--ink-muted);margin-bottom:32px;line-height:1.6}
+.form-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.form-grid{display:flex;flex-direction:column;gap:16px}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-field label{font-size:.78rem;font-weight:600;color:var(--ink-soft);letter-spacing:.04em}
+.form-field input,.form-field textarea,.form-field select{padding:12px 15px;border:1.5px solid var(--sand-dark);border-radius:var(--r-sm);background:var(--sand-light);font-family:var(--font-ui);font-size:.9rem;color:var(--ink);transition:.2s;outline:none}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(178,139,94,.1);background:#fff}
+.form-field textarea{resize:vertical;min-height:120px}
+.stars-row{display:flex;gap:8px;margin-top:2px}
+.star-btn{font-size:1.6rem;color:var(--sand-dark);background:none;border:none;transition:.15s;line-height:1;cursor:pointer}
+.star-btn.on{color:var(--gold-bright)}
+.form-btns{display:flex;gap:12px;margin-top:4px}
+.form-btns .btn-primary{background:linear-gradient(135deg,#B28B5E,#C9A070);color:#fff;padding:12px 28px;border-radius:8px;border:none;font-family:var(--font-ui);font-size:.875rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s;box-shadow:0 2px 12px rgba(178,139,94,.3)}
+.form-btns .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(178,139,94,.45)}
+.form-btns .btn-ghost{background:rgba(30,24,16,.05);color:var(--ink);padding:12px 20px;border-radius:8px;border:none;font-family:var(--font-ui);font-size:.875rem;cursor:pointer;transition:.2s}
+.form-btns .btn-ghost:hover{background:rgba(30,24,16,.1)}
+.form-side-info{display:flex;flex-direction:column;gap:16px}
+.form-info-card{background:var(--card-bg);border:1px solid var(--sand-dark);border-radius:var(--r-md);padding:20px;border-left:3px solid var(--gold)}
+.form-info-card h4{font-family:var(--font-display);font-size:1.05rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.form-info-card h4 i{color:var(--gold);font-size:.9rem}
+.form-info-card p,.form-info-card a{font-size:.85rem;color:var(--ink-muted);line-height:1.65}
+.form-info-card a{color:var(--gold);font-weight:500}
+.privacy-note{margin-top:20px;padding:14px;background:rgba(178,139,94,.06);border-radius:var(--r-sm);font-size:.78rem;color:var(--ink-muted);line-height:1.6;display:flex;gap:8px;align-items:flex-start}
+.privacy-note i{color:var(--gold);flex-shrink:0;margin-top:2px}
+
+/* Партнёры (бегущая строка) */
+.partners-strip{overflow:hidden;padding:40px 0;border-top:1px solid var(--sand-dark);border-bottom:1px solid var(--sand-dark)}
+.partners-track{display:flex;animation:partners-scroll 28s linear infinite;gap:0}
+.partners-track:hover{animation-play-state:paused}
+.partner-item{flex-shrink:0;padding:0 40px;display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.05rem;color:var(--ink-muted)}
+.partner-item i{color:var(--gold)}
+.partner-sep{color:var(--sand-dark);padding:0 8px}
+@keyframes partners-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Футер */
+footer{background:var(--ink);color:rgba(255,255,255,.65);padding:clamp(40px,6vw,64px) 0 28px}
+.footer-top{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:clamp(24px,4vw,48px);margin-bottom:40px}
+.footer-logo-text{font-family:var(--font-display);font-size:1.2rem;color:#fff;margin-bottom:4px}
+.footer-tagline{font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:20px}
+.footer-socials{display:flex;gap:12px}
+.social-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5);font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:.2s}
+.social-btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.footer-col h4{font-family:var(--font-display);font-size:1rem;color:rgba(255,255,255,.85);margin-bottom:16px;font-weight:400}
+.footer-col a,.footer-col p{display:block;font-size:.85rem;line-height:2;color:rgba(255,255,255,.5);transition:.2s}
+.footer-col a:hover{color:var(--gold-bright)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:.8rem}
+.pushkin-pill-sm{background:rgba(178,139,94,.15);border:1px solid rgba(178,139,94,.3);color:var(--gold-bright);font-size:.75rem;padding:4px 12px;border-radius:99px}
+
+/* Бэк-топ и тост */
+.back-top{position:fixed;bottom:28px;right:28px;z-index:100;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#fff;border:none;font-size:.9rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none}
+.back-top.show{opacity:1;transform:none;pointer-events:all}
+.back-top:hover{background:var(--gold-bright);transform:translateY(-2px)}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 24px;border-radius:99px;font-size:.875rem;z-index:500;opacity:0;transition:.3s;pointer-events:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast i{color:var(--gold-bright)}
+
+/* Адаптивность */
+@media(max-width:1024px){
+  .about-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .form-layout{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  :root{--nav-h:88px}
+  .pushkin-banner{flex-direction:column;text-align:center;gap:20px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .back-top{bottom:16px;right:16px}
+  .collectives-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-row{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:480px){
+  .hero-title{font-size:1.8rem}
+  .hero-actions{flex-direction:column}
+  .collectives-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}
+  .form-row-2{grid-template-columns:1fr}
+  .form-btns{flex-direction:column}
+}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="hdr-bg-pattern" aria-hidden="true">
+    <div class="hdr-arc-left"></div><div class="hdr-arc-left2"></div>
+    <div class="hdr-arc-right"></div><div class="hdr-arc-right2"></div>
+    <div class="hdr-line-top"></div><div class="hdr-line-bot"></div>
+    <svg class="hdr-note-svg" viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20,16 Q160,6 300,16 M20,28 Q160,18 300,28 M20,40 Q160,30 300,40 M20,52 Q160,42 300,52 M20,64 Q160,54 300,64" stroke="#1E1810" stroke-width="1.2" fill="none"/>
+      <ellipse cx="60" cy="64" rx="9" ry="6" fill="#1E1810" transform="rotate(-12,60,64)"/>
+      <line x1="69" y1="64" x2="69" y2="28" stroke="#1E1810" stroke-width="1.5"/>
+      <path d="M69,28 Q82,22 82,34 Q82,40 69,38" fill="#1E1810"/>
+      <ellipse cx="200" cy="64" rx="9" ry="6" fill="#1E1810" transform="rotate(-12,200,64)"/>
+      <line x1="209" y1="64" x2="209" y2="28" stroke="#1E1810" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-emblem">
+          <img src="Логотип.png" alt="ГКЗ Башкортостан" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="logo-emblem-fallback">ГКЗ</span>
+        </div>
+        <div class="logo-text-wrap">
+          <span class="logo-text-main">ГКЗ «Башкортостан»</span>
+          <span class="logo-text-sub">Государственный концертный зал</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Главная</a></li>
+        <li><a href="afisha.html">Афиша</a></li>
+        <li><a href="#about">О зале</a></li>
+        <li><a href="#collectives">Коллективы</a></li>
+        <li><a href="#media">ГКЗ+</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:12px">
+        <a href="afisha.html" class="nav-cta-btn"><i class="fas fa-ticket-alt"></i> Купить билет</a>
+        <button class="burger" id="burger"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+  <div class="header-wave-wrap">
+    <svg viewBox="0 0 1440 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:20px">
+      <path d="M0,10 C160,20 320,0 480,10 C640,20 800,0 960,10 C1120,20 1280,2 1440,10 L1440,20 L0,20 Z" fill="#E8E0C4"/>
+    </svg>
+  </div>
+  <div class="header-gold-line"></div>
+</header>
+<div class="info-bar">
+  <span class="info-bar-item">Уфа, ул. Ленина 50</span>
+  <span class="info-bar-sep">♦</span>
+  <span class="info-bar-item">8 (347) 273-84-90</span>
+  <span class="info-bar-sep">♦</span>
+  <span class="info-bar-item">Пушкинская карта ✓</span>
+  <span class="info-bar-sep">♦</span>
+  <span class="info-bar-item">Касса: вт–вс 10:00–19:00</span>
+</div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Главная</a>
+  <a href="afisha.html">Афиша</a>
+  <a href="#about">О зале</a>
+  <a href="#collectives">Коллективы</a>
+  <a href="#media">ГКЗ+</a>
+  <a href="contacts.html">Контакты</a>
+  <a href="afisha.html" class="nav-cta-btn" style="margin-top:8px">Купить билет</a>
+</div>
+
+<!-- ── HERO SLIDER (текст слева, афиша справа, плавный переход) ── -->
+<div class="hero-new">
+  <div class="wrap">
+    <div class="hero-slider" id="heroSlider">
+      <!-- Слайд 1: Монах Авель -->
+      <div class="hero-slide active" data-slide="0">
+        <div class="hero-text">
+          <div class="hero-tag"><i class="fas fa-circle-dot"></i> Фортепианный вечер</div>
+          <h1 class="hero-title">Монах Авель.<br>Вечная любовь</h1>
+          <div class="hero-meta">
+            <span><i class="fas fa-calendar-alt"></i> 19 мая 2026, 19:00</span>
+            <span><i class="fas fa-map-marker-alt"></i> Большой зал</span>
+            <span><i class="fas fa-ticket-alt"></i> 6+</span>
+          </div>
+          <p class="hero-desc">Волнующая программа от виртуоза, посвящённая вечным темам. Сочетание классики и современного прочтения в акустике главного зала республики.</p>
+          <div class="hero-buttons">
+            <a href="afisha.html" class="btn btn-primary"><i class="fas fa-ticket-alt"></i> Купить билет</a>
+            <a href="afisha.html" class="btn btn-white">Подробнее</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="Монах Авель.jpg" alt="Афиша Монах Авель">
+        </div>
+      </div>
+      <!-- Слайд 2: В семье единой (теперь локальная афиша) -->
+      <div class="hero-slide hidden" data-slide="1">
+        <div class="hero-text">
+          <div class="hero-tag"><i class="fas fa-circle-dot"></i> III Всероссийская детская фольклориада</div>
+          <h1 class="hero-title">«В семье единой»</h1>
+          <div class="hero-meta">
+            <span><i class="fas fa-calendar-alt"></i> 20 мая 2026, 19:00</span>
+            <span><i class="fas fa-star"></i> Закрытие сезона</span>
+            <span><i class="fas fa-ticket-alt"></i> 6+</span>
+          </div>
+          <p class="hero-desc">Закрытие 44-го творческого сезона. Участвуют ансамбли «Далаан», «Сафар», ансамбль кураистов им. Адигама Искужина, детский состав ГАПТ РТ.</p>
+          <div class="hero-buttons">
+            <a href="afisha.html" class="btn btn-primary"><i class="fas fa-ticket-alt"></i> Купить билет</a>
+            <a href="afisha.html" class="btn btn-white">Подробнее</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="В семье единой.png" alt="Афиша В семье единой">
+        </div>
+      </div>
+      <!-- Слайд 3: Чайковский -->
+      <div class="hero-slide hidden" data-slide="2">
+        <div class="hero-text">
+          <div class="hero-tag"><i class="fas fa-circle-dot"></i> Симфонический концерт</div>
+          <h1 class="hero-title">Музыка русского балета.<br>Чайковский</h1>
+          <div class="hero-meta">
+            <span><i class="fas fa-calendar-alt"></i> 21 мая 2026, 19:00</span>
+            <span><i class="fas fa-user"></i> Зарина Шиманская</span>
+            <span><i class="fas fa-credit-card"></i> Пушкинская карта</span>
+          </div>
+          <p class="hero-desc">Дирижёр – Дмитрий Крюков. Программа включает «Лебединое озеро» и другие шедевры Чайковского. Вечер, посвящённый наследию великого композитора.</p>
+          <div class="hero-buttons">
+            <a href="afisha.html" class="btn btn-primary"><i class="fas fa-ticket-alt"></i> Купить билет</a>
+            <a href="afisha.html" class="btn btn-white">Подробнее</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="Музыка русского балета.jpg" alt="Афиша Чайковский">
+        </div>
+      </div>
+    </div>
+    <div class="hero-controls">
+      <button class="hero-arrow" id="heroPrev"><i class="fas fa-chevron-left"></i></button>
+      <div class="hero-dots" id="heroDots"></div>
+      <button class="hero-arrow" id="heroNext"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ── БЛИЖАЙШИЕ МЕРОПРИЯТИЯ (горизонтальный скролл) ── -->
+<section class="section">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px">
+      <div class="section-header" style="margin-bottom:0">
+        <div class="section-label">Афиша</div>
+        <h2>Ближайшие мероприятия</h2>
+      </div>
+      <div class="scroll-nav">
+        <button class="scroll-btn" id="evPrev"><i class="fas fa-chevron-left"></i></button>
+        <button class="scroll-btn" id="evNext"><i class="fas fa-chevron-right"></i></button>
+        <a href="afisha.html" class="btn btn-outline">Вся афиша <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="events-scroll-wrap">
+    <div class="events-track" id="evTrack">
+      <div class="event-card"><div class="event-card-img" style="background-image:url('Монах Авель.jpg');"><span class="event-card-badge">Фортепиано</span></div><div class="event-card-body"><div class="event-card-cat">Фортепианный вечер</div><div class="event-card-title">Монах Авель. Вечная любовь</div><div class="event-card-date"><i class="fas fa-calendar"></i> 19 мая 2026, 19:00</div><a href="afisha.html" class="event-card-link">Билеты <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="event-card"><div class="event-card-img" style="background-image:url('В семье единой.png');"><span class="event-card-badge">Фольклор</span></div><div class="event-card-body"><div class="event-card-cat">Фольклориада</div><div class="event-card-title">«В семье единой»</div><div class="event-card-date"><i class="fas fa-calendar"></i> 20 мая 2026, 19:00</div><a href="afisha.html" class="event-card-link">Подробнее <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="event-card"><div class="event-card-img" style="background-image:url('Музыка русского балета.jpg');"><span class="event-card-badge">Симфония</span><span class="event-card-pushkin">Пушкинская</span></div><div class="event-card-body"><div class="event-card-cat">Симфонический концерт</div><div class="event-card-title">Музыка русского балета. Чайковский</div><div class="event-card-date"><i class="fas fa-calendar"></i> 21 мая 2026, 19:00</div><a href="afisha.html" class="event-card-link">Билеты <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="event-card"><div class="event-card-img" style="background-image:url('Шедевры мировой классики.jpg');"><span class="event-card-badge">Симфония</span><span class="event-card-pushkin">Пушкинская</span></div><div class="event-card-body"><div class="event-card-cat">Симфонический концерт</div><div class="event-card-title">Шедевры мировой классики</div><div class="event-card-date"><i class="fas fa-calendar"></i> 26 мая 2026, 19:00</div><a href="afisha.html" class="event-card-link">Билеты <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="event-card"><div class="event-card-img" style="background-image:url('Маленький принц.jpg');"><span class="event-card-badge">Театр</span></div><div class="event-card-body"><div class="event-card-cat">Детский фестиваль</div><div class="event-card-title">Маленький принц</div><div class="event-card-date"><i class="fas fa-building"></i> Московский Губернский театр</div><a href="afisha.html" class="event-card-link">Подробнее <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="event-card"><div class="event-card-img" style="background-image:url('В гостях у сказки.jpg');"><span class="event-card-badge">Театр</span></div><div class="event-card-body"><div class="event-card-cat">Театр детям</div><div class="event-card-title">В гостях у сказки</div><div class="event-card-date"><i class="fas fa-calendar"></i> 27 и 29 мая, 19:00</div><a href="afisha.html" class="event-card-link">Купить билет <i class="fas fa-arrow-right"></i></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── ПУШКИНСКАЯ КАРТА (баннер) ── -->
+<section class="section--sm">
+  <div class="wrap">
+    <div class="pushkin-banner fade-in">
+      <div class="pushkin-icon"><i class="fas fa-credit-card"></i></div>
+      <div class="pushkin-text">
+        <h3>Пушкинская карта <span class="pushkin-badge">Принимаем</span></h3>
+        <p>Посещайте концерты ГКЗ «Башкортостан» бесплатно по Пушкинской карте.<br>Оформите карту в приложении Госуслуги и выбирайте мероприятия на нашем сайте.</p>
+      </div>
+      <a href="contacts.html" class="btn btn-primary" style="flex-shrink:0"><i class="fas fa-info-circle"></i> Подробнее</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── О ЗАЛЕ ── -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <div class="about-img"></div>
+        <div class="about-year">с 1981 года</div>
+      </div>
+      <div class="about-content fade-in">
+        <div class="section-label">О нас</div>
+        <h2>Государственный концертный зал «Башкортостан»</h2>
+        <p class="about-lead">Главная концертная площадка республики — место, где живёт музыка.</p>
+        <p class="about-body">Одно из самых красивых зданий в историческом центре Уфы. Ранее — Дворец культуры «Нефтяник», возведён в 1981 году по проекту архитектора М.П. Мазина. За более чем 40 лет истории ГКЗ принял не один миллион зрителей и вырастил десятки творческих коллективов.</p>
+        <div class="stats-row">
+          <div class="stat-box"><span class="stat-num">1 млн+</span><div class="stat-lbl">зрителей за всю историю</div></div>
+          <div class="stat-box"><span class="stat-num">40+</span><div class="stat-lbl">лет на сцене</div></div>
+          <div class="stat-box"><span class="stat-num">25+</span><div class="stat-lbl">коллективов и студий</div></div>
+        </div>
+        <div><a href="#" class="btn btn-outline"><i class="fas fa-building-columns"></i> История зала</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── ТВОРЧЕСКИЕ КОЛЛЕКТИВЫ ── -->
+<section class="section" id="collectives">
+  <div class="wrap">
+    <div class="section-header fade-in">
+      <div class="section-label">Творческие коллективы</div>
+      <h2>На нашей сцене</h2>
+    </div>
+    <div class="collectives-grid">
+      <a href="#" class="collective-card"><i class="fas fa-music collective-icon"></i><div class="collective-name">Национальный оркестр РБ</div></a>
+      <a href="#" class="collective-card"><i class="fas fa-users collective-icon"></i><div class="collective-name">Хоровая капелла</div></a>
+      <a href="#" class="collective-card"><i class="fas fa-drum collective-icon"></i><div class="collective-name">Ансамбль «Мирас»</div></a>
+      <a href="#" class="collective-card"><i class="fas fa-theater-masks collective-icon"></i><div class="collective-name">Театр-студия «Арлекин»</div></a>
+      <a href="#" class="collective-card"><i class="fas fa-microphone collective-icon"></i><div class="collective-name">Вокальный ансамбль</div></a>
+      <a href="#" class="collective-card"><i class="fas fa-guitar collective-icon"></i><div class="collective-name">Ансамбль кураистов</div></a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── НОВОСТИ ── -->
+<section class="section" id="news">
+  <div class="wrap">
+    <div class="section-header fade-in">
+      <div class="section-label">Новости</div>
+      <h2>Последние события</h2>
+    </div>
+    <div class="news-grid">
+      <div class="news-card fade-in"><div class="news-img" style="background-image:url('https://sun9-47.userapi.com/s/v1/ig2/XbRL1doMENPxNqbUOaODgPzZ586Sfd2Q26PhutDiN7cc52kBVqP7FkwbavHxi2ygazlgWlvObG_zakcuscfDH8QQ.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1254x1254&from=bu&u=uuslNx-ybHelCv9gMzdE4yIt7vNpXzbT9rHm6s7lUJ4&cs=540x0');"><span class="news-cat">Флешмоб</span></div><div class="news-body"><div class="news-title">Моя большая дружная семья!</div><p class="news-desc">Фотофлешмоб стартовал! Присоединяйтесь всей семьёй и поделитесь моментами тепла.</p><a href="#" class="news-link">Участвовать <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="news-card fade-in"><div class="news-img" style="background-image:url('https://sun9-17.userapi.com/s/v1/ig2/hLDFU1DEICWQEYumlx3wXpumLzbkAZiiesOtGSkDPLHfr3gTWfRitn9HBaU6-ofFH28xkSDYE5npHFhlg9YngTu0.jpg?quality=95&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707&from=bu&u=xn2l5I5RH8VyKr8gBBZRf2XJ6NOB68_OcOih0avBxlM&cs=540x0');"><span class="news-cat">Отчётный концерт</span></div><div class="news-body"><div class="news-title">«Иные» — НТТ Ренессанс</div><p class="news-desc">14 мая 2026 — яркое выступление молодых талантов театральной студии.</p><a href="#" class="news-link">Фоторепортаж <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="news-card fade-in"><div class="news-img" style="background-image:url('Цветы весны песни памяти.jpg');"><span class="news-cat">Память</span></div><div class="news-body"><div class="news-title">Цветы весны! Песни памяти...</div><p class="news-desc">13 мая — торжественный концерт, посвящённый Дню Победы. Смотрите запись.</p><a href="#" class="news-link">Смотреть <i class="fas fa-arrow-right"></i></a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── МЕДИАЦЕНТР ── -->
+<section class="section" id="media">
+  <div class="wrap">
+    <div class="section-header fade-in">
+      <div class="section-label">Медиацентр</div>
+      <h2>ГКЗ+</h2>
+    </div>
+    <div class="media-grid">
+      <div class="media-card fade-in"><i class="fas fa-video"></i><h3>Видеотрансляции</h3><p>Концерты в высоком качестве онлайн</p></div>
+      <div class="media-card fade-in"><i class="fas fa-images"></i><h3>Фотогалерея</h3><p>Лучшие моменты выступлений</p></div>
+      <div class="media-card fade-in"><i class="fas fa-podcast"></i><h3>Подкасты</h3><p>Интервью с артистами зала</p></div>
+      <div class="media-card fade-in"><i class="fas fa-newspaper"></i><h3>Пресс-центр</h3><p>Новости, пресс-релизы, материалы</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── КАРТА (точное местоположение) ── -->
+<section class="section--sm">
+  <div class="wrap">
+    <div class="section-header fade-in" style="margin-bottom:28px">
+      <div class="section-label">Как нас найти</div>
+      <h2>Уфа, ул. Ленина, 50</h2>
+    </div>
+    <div class="map-wrap fade-in">
+      <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A1a2b3c4d5e6f7g8h9i0j&ll=55.958514%2C54.734711&z=16" allowfullscreen title="Карта ГКЗ Башкортостан"></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── ОБРАТНАЯ СВЯЗЬ ── -->
+<section class="form-section">
+  <div class="wrap">
+    <div class="section-label fade-in">Обратная связь</div>
+    <div class="fade-in">
+      <h2>Ваше мнение важно</h2>
+      <p>Оставьте отзыв, задайте вопрос или поделитесь предложением. Отвечаем в рабочее время.</p>
+    </div>
+    <div class="form-layout">
+      <form id="feedbackForm" class="form-grid fade-in" novalidate>
+        <div class="form-row-2">
+          <div class="form-field"><label for="f-name">Имя *</label><input type="text" id="f-name" placeholder="Иван Петров" required></div>
+          <div class="form-field"><label for="f-email">Электронная почта *</label><input type="email" id="f-email" placeholder="example@mail.ru" required></div>
+        </div>
+        <div class="form-field"><label for="f-phone">Телефон</label><input type="tel" id="f-phone" placeholder="+7 (999) 123-45-67"></div>
+        <div class="form-field"><label for="f-type">Тема обращения</label><select id="f-type"><option value="">Выберите тему</option><option>Отзыв о концерте</option><option>Вопрос о билетах</option><option>Пушкинская карта</option><option>Аренда зала</option><option>Другое</option></select></div>
+        <div class="form-field"><label>Ваша оценка</label><div class="stars-row" id="starsRow"><button type="button" class="star-btn" data-v="1">★</button><button type="button" class="star-btn" data-v="2">★</button><button type="button" class="star-btn" data-v="3">★</button><button type="button" class="star-btn" data-v="4">★</button><button type="button" class="star-btn" data-v="5">★</button></div><input type="hidden" id="f-rating" value="0"></div>
+        <div class="form-field"><label for="f-msg">Сообщение *</label><textarea id="f-msg" placeholder="Ваш отзыв или вопрос..." required></textarea></div>
+        <div class="form-btns"><button type="submit" class="btn-primary">Отправить <i class="fas fa-paper-plane"></i></button><button type="reset" class="btn-ghost">Очистить</button></div>
+        <div class="privacy-note"><i class="fas fa-shield-alt"></i><span>Ваши данные защищены и не передаются третьим лицам.</span></div>
+      </form>
+      <div class="form-side-info fade-in">
+        <div class="form-info-card"><h4><i class="fas fa-envelope"></i> Электронная почта</h4><p><a href="mailto:gkz2738490@mail.ru">gkz2738490@mail.ru</a></p></div>
+        <div class="form-info-card"><h4><i class="fas fa-phone"></i> Телефон приёмной</h4><p><a href="tel:+73472738490">8 (347) 273-84-90</a></p></div>
+        <div class="form-info-card"><h4><i class="fas fa-clock"></i> Время ответа</h4><p>Отвечаем в рабочие дни с 10:00 до 19:00. Стараемся ответить в течение одного рабочего дня.</p></div>
+        <div class="form-info-card"><h4><i class="fas fa-share-alt"></i> Социальные сети</h4><p style="display:flex;gap:12px;margin-top:4px"><a href="#" style="display:flex;align-items:center;gap:6px"><i class="fab fa-vk"></i> ВКонтакте</a><a href="#" style="display:flex;align-items:center;gap:6px"><i class="fab fa-telegram"></i> Telegram</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ПАРТНЁРЫ ── -->
+<div class="partners-strip">
+  <div class="partners-track" id="partnersTrack">
+    <span class="partner-item"><i class="fas fa-tv"></i> Курай-ТВ</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-ticket-alt"></i> Intickets.ru</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-star"></i> Фонд президентских грантов</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-music"></i> tамыр</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-radio"></i> Радио «Юлдаш»</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-newspaper"></i> Башинформ</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-tv"></i> Курай-ТВ</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-ticket-alt"></i> Intickets.ru</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-star"></i> Фонд президентских грантов</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-music"></i> tамыр</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-radio"></i> Радио «Юлдаш»</span><span class="partner-sep">·</span>
+    <span class="partner-item"><i class="fas fa-newspaper"></i> Башинформ</span><span class="partner-sep">·</span>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-text">ГКЗ «Башкортостан»</div>
+        <p class="footer-tagline">Главная концертная площадка Уфы</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn"><i class="fab fa-vk"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-telegram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Посетителям</h4><a href="afisha.html">Афиша</a><a href="#">Правила посещения</a><a href="#">Пушкинская карта</a><a href="#">Частые вопросы</a></div>
+      <div class="footer-col"><h4>О зале</h4><a href="#about">История</a><a href="#collectives">Коллективы</a><a href="#media">ГКЗ+</a></div>
+      <div class="footer-col"><h4>Контакты</h4><p>г. Уфа, ул. Ленина, 50</p><a href="tel:+73472738490">8 (347) 273-84-90</a><a href="mailto:gkz2738490@mail.ru">gkz2738490@mail.ru</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 ГБУК РБ ГКЗ «Башкортостан»</p>
+      <span class="pushkin-pill-sm">Пушкинская карта ✓</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg"></span></div>
+
+<script>
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+});
+const burger = document.getElementById('burger');
+const mobile = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  const open = mobile.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+function closeMobile(){ mobile.classList.remove('open'); burger.classList.remove('open'); document.body.style.overflow = ''; }
+document.querySelectorAll('.mobile-menu a').forEach(link => link.addEventListener('click', closeMobile));
+document.getElementById('backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+const slides = document.querySelectorAll('.hero-slide');
+const prevBtn = document.getElementById('heroPrev');
+const nextBtn = document.getElementById('heroNext');
+const dotsContainer = document.getElementById('heroDots');
+let current = 0;
+let autoInterval;
+function showSlide(index) {
+  slides.forEach((s, i) => {
+    s.classList.toggle('active', i === index);
+    s.classList.toggle('hidden', i !== index);
+  });
+  document.querySelectorAll('.hero-dot').forEach((dot, i) => dot.classList.toggle('active', i === index));
+}
+function nextSlide() { current = (current + 1) % slides.length; showSlide(current); resetAuto(); }
+function prevSlide() { current = (current - 1 + slides.length) % slides.length; showSlide(current); resetAuto(); }
+function resetAuto() { clearInterval(autoInterval); autoInterval = setInterval(nextSlide, 6000); }
+slides.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.classList.add('hero-dot');
+  if (i === 0) dot.classList.add('active');
+  dot.addEventListener('click', () => { current = i; showSlide(current); resetAuto(); });
+  dotsContainer.appendChild(dot);
+});
+prevBtn.addEventListener('click', prevSlide);
+nextBtn.addEventListener('click', nextSlide);
+autoInterval = setInterval(nextSlide, 6000);
+
+const track = document.getElementById('evTrack');
+document.getElementById('evPrev').addEventListener('click',()=>track.scrollBy({left:-300,behavior:'smooth'}));
+document.getElementById('evNext').addEventListener('click',()=>track.scrollBy({left:300,behavior:'smooth'}));
+
+const stars = document.querySelectorAll('.star-btn');
+const ratingInp = document.getElementById('f-rating');
+stars.forEach(s=>{
+  s.addEventListener('click',()=>{
+    const v=+s.dataset.v;
+    ratingInp.value=v;
+    stars.forEach(b=>b.classList.toggle('on',+b.dataset.v<=v));
+  });
+  s.addEventListener('mouseenter',()=>{
+    const v=+s.dataset.v;
+    stars.forEach(b=>b.style.color=+b.dataset.v<=v?'var(--gold-bright)':'');
+  });
+});
+document.getElementById('starsRow').addEventListener('mouseleave',()=>{
+  const v=+ratingInp.value;
+  stars.forEach(b=>b.style.color=+b.dataset.v<=v?'var(--gold-bright)':'');
+});
+
+document.getElementById('feedbackForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
+  if(!name||!email||!msg){ showToast('Пожалуйста, заполните обязательные поля'); return; }
+  showToast('Спасибо! Ваш отзыв отправлен ✓');
+  e.target.reset();
+  ratingInp.value=0;
+  stars.forEach(b=>{b.classList.remove('on');b.style.color='';});
+});
+function showToast(t){
+  const el = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = t;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3500);
+}
+window.showToast = showToast;
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+},{ threshold:.12 });
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
